@@ -20,15 +20,15 @@ JSON messages with following structure are sent via websocket:
 - `world_created`[↓](#world_created) -- sent by server when all clients have pressed "ready" button.
 
 ##object_spawned
-`id` -- unique object identifier.
-`object_type` -- type of instantiated object. Can be `undestructible_wall`, `destructible_wall`, `bomberman`, `bonus_decrease_bomb_explosion_delay`, `bonus_decrease_bomb_spawn_delay`, `bonus_increase_bomb_range`.
-`x` and `y` are coordinates in range `[0..width]` and `[0..height]`. `width` and `height` are usually 32 by 32, but can be different. Refer to `world_created` event.
+- `id` -- unique object identifier.
+- `object_type` -- type of instantiated object. Can be `undestructible_wall`, `destructible_wall`, `bomberman`, `bonus_decrease_bomb_explosion_delay`, `bonus_decrease_bomb_spawn_delay`, `bonus_increase_bomb_range`.
+- `x` and `y` are coordinates in range `[0..width]` and `[0..height]`. `width` and `height` are usually 32 by 32, but can be different. Refer to `world_created` event.
 ```json
 {
-    type: "<message_type>",
-    id: <integer>,
-    object_type: "<object_type>",
-    x: <integer>,
-    y: <integer>
+    type: "object_spawned",
+    id: 0,
+    object_type: "object_type",
+    x: 0,
+    y: 0
 }
 ```
