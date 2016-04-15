@@ -1,4 +1,3 @@
-#REST API
 Though it is only a name. It is not stateless as it uses cookies to manage sessions.
 
 ## <ip>/api/user
