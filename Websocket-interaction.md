@@ -10,7 +10,7 @@ JSON messages with following structure are sent via websocket:
     [additional fields]
 }
 ```
-Message protocol is JSON, specified at json.org
+Message protocol is JSON, specified at [json.org](json.org).
 
 ## message_type
 - `object_spawned`[↓](#object_spawned) -- sent by **s**erver to client. Used to notify client if a new entity on map had been spawned (either during gameplay: things like bombs and bombs' rays or during world creation when bombermen, undestructible and destructible walls are stationed).
