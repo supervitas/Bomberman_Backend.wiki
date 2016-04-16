@@ -18,7 +18,7 @@ Message protocol is JSON, specified at [json.org](json.org).
 - `object_changed`[↓](#object_changed) -- **s**ent by server to client or by **c**lient to server. Used to notify another side if bomberman has moved. (Or its parameters has been changed -- not used)
 - `user_joined`[↓](#user_joined) -- sent by **s**erver to client. Used to notify another side if user has joined.
 - `user_state_changed`[↓](#user_state_changed) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if user has pressed "ready" button or initiated another action.
-- `user_left`[↓](#user_joined) -- sent by **s**erver to client. Used to notify another side if user has joined, has pressed "ready" button, has decided to quit the game, etc.
+- `user_left`[↓](#user_left) -- sent by **s**erver to client. Used to notify another side if user has joined, has pressed "ready" button, has decided to quit the game, etc.
 - `chat_message`[↓](#chat_message) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if a new room chat message is sent. **Not used!**
 - `game_over`[↓](#game_over) -- sent by **s**erver when only one bomberman is still alive. Or zero bombermen.
 - `world_created`[↓](#world_created) -- sent by **s**erver when all clients have pressed "ready" button and have content loaded. Should probably encourage clients to remove loading screen.
