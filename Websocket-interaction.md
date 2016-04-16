@@ -82,7 +82,7 @@ Message protocol is JSON, specified at [json.org](json.org).
 ##user_state_changed
 - `id` -- unique user identifier.
 - `isReady` -- specifies if user is ready to start game.
-- `contentLoaded` -- marks if all textures and models are loaded.
+- `contentLoaded` -- marks if all textures and models are loaded. When all users have this flag, world details will be transmitted to everyone.
 ```json
 {
     type: "user_state_changed",
