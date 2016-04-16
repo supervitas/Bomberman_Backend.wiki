@@ -13,15 +13,18 @@ JSON messages with following structure are sent via websocket:
 Message protocol is JSON, specified at [json.org](json.org).
 
 ## message_type
+###### Server-sent
 - `object_spawned`[↓](#object_spawned) -- sent by **s**erver to client. Used to notify client if a new entity on map had been spawned (either during gameplay: things like bombs and bombs' rays or during world creation when bombermen, undestructible and destructible walls are stationed).
 - `object_destroyed`[↓](#object_destroyed) -- sent by **s**erver to client.  Used to notify client if an existing entity had been destroyed (e.g. bomberman has died, bonus has been picked up or wall has been destroyed).
-- `object_changed`[↓](#object_changed) -- **s**ent by server to client or by **c**lient to server. Used to notify another side if bomberman has moved. (Or its parameters has been changed -- not used)
 - `user_joined`[↓](#user_joined) -- sent by **s**erver to client. Used to notify another side if user has joined.
-- `user_state_changed`[↓](#user_state_changed) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if user has pressed "ready" button or initiated another action.
 - `user_left`[↓](#user_left) -- sent by **s**erver to client. Used to notify another side if user has joined, has pressed "ready" button, has decided to quit the game, etc.
-- `chat_message`[↓](#chat_message) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if a new room chat message is sent. **Not used!**
 - `game_over`[↓](#game_over) -- sent by **s**erver when only one bomberman is still alive. Or zero bombermen.
-- `world_created`[↓](#world_created) -- sent by **s**erver when all clients have pressed "ready" button and have content loaded. Should probably encourage clients to remove loading screen.
+- `world_created`[↓](#world_created) -- sent by **s**erver when all clients have pressed "ready" button and have content loaded. Should probably encourage clients to remove loading screen.  
+
+###### Server- and client-sent
+- `object_changed`[↓](#object_changed) -- **s**ent by server to client or by **c**lient to server. Used to notify another side if bomberman has moved. (Or its parameters has been changed -- not used)
+- `user_state_changed`[↓](#user_state_changed) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if user has pressed "ready" button or initiated another action.
+- `chat_message`[↓](#chat_message) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if a new room chat message is sent. **Not used!**
 
 ##object_spawned
 - `id` -- unique object identifier.
