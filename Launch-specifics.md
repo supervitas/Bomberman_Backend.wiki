@@ -19,3 +19,4 @@ While launching jarred file you can specify custom directory and name of `server
 - `db_password_debug = bomberman_db_password_debug`  - specifies password of debug MySQL user.
 - `db_creation_method_debug = create-drop` -- specifies Hibernate "hibernate.hbm2ddl.auto" property. Usually you don't need to change this. `create-drop` means that tables will be cleansed before new data will be written to tables.
 - `db_root_password = root` -- specify this setting only in case you are launching server first time and don't want to create debug or production schemas on your own.
+- `ws_timeout = 60000` -- sets some "timeout" property of websocket to 60 seconds. 
