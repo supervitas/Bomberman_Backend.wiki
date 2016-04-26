@@ -122,8 +122,14 @@ Message protocol is JSON, specified at [json.org](json.org).
 ```
 
 ##world_created
+- `title` -- world's name.
+- `width` -- world's width. (In tiles)
+- `height` -- world's height.
 ```json
 {
-    type: "world_created"
+    type: "world_created",
+    title: "Spiral world"
+    width: 32,
+    height: 32
 }
 ```
