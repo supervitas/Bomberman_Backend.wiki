@@ -129,7 +129,7 @@ Message protocol is JSON, specified at [json.org](json.org).
 ```json
 {
     type: "world_created",
-    title: "Spiral world"
+    title: "Spiral world",
     width: 32,
     height: 32
 }
@@ -138,6 +138,6 @@ Message protocol is JSON, specified at [json.org](json.org).
 ##bomb_spawned
 ```json
 {
-    type: "bomb_spawned",
+    type: "bomb_spawned"
 }
 ```
