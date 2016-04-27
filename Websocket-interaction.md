@@ -26,6 +26,9 @@ Message protocol is JSON, specified at [json.org](json.org).
 - `user_state_changed`[↓](#user_state_changed) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if user has pressed "ready" button or initiated another action.
 - `chat_message`[↓](#chat_message) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if a new room chat message is sent. **Not used!**
 
+###### Client-sent
+- `bomb_spawned`[↓](#bomb_spawned) -- sent by **c**lient when player attempts to place a bomb.
+
 ##object_spawned
 - `id` -- unique object identifier.
 - `object_type` -- type of instantiated object. Can be `undestructible_wall`, `destructible_wall`, `bomberman`, `bonus_decrease_bomb_explosion_delay`, `bonus_decrease_bomb_spawn_delay`, `bonus_increase_bomb_range`, `bomb`, `bomb_ray`.
@@ -80,13 +83,11 @@ Message protocol is JSON, specified at [json.org](json.org).
 ```
 
 ##user_state_changed
-- `id` -- unique user identifier.
 - `isReady` -- specifies if user is ready to start game.
 - `contentLoaded` -- marks if all textures and models are loaded. When all users have this flag, world details will be transmitted to everyone.
 ```json
 {
     type: "user_state_changed",
-    id: 0,
     isReady: true,
     contentLoaded: false
 }
@@ -131,5 +132,12 @@ Message protocol is JSON, specified at [json.org](json.org).
     title: "Spiral world"
     width: 32,
     height: 32
+}
+```
+
+##bomb_spawned
+```json
+{
+    type: "bomb_spawned",
 }
 ```
