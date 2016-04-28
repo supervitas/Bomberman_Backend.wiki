@@ -53,6 +53,7 @@ Message protocol is JSON, specified at [json.org](json.org).
 ```
 
 ##object_changed
+Client should send infromation once user is began or stopped holding movement down.
 - `id` -- unique object identifier. If message is sent by server, this is an id of one of four bombermen. When client sends message, he specifies `user_id`.
 - `object_type` -- type of instantiated object. Can be `undestructible_wall`, `destructible_wall`, `bomberman`, `bonus_decrease_bomb_explosion_delay`, `bonus_decrease_bomb_spawn_delay`, `bonus_increase_bomb_range`.
 - `x` and `y` are coordinates in range `[0..width]` and `[0..height]`. `width` and `height` are usually 32 by 32, but can be different. Refer to `world_created` event.
@@ -136,6 +137,7 @@ Message protocol is JSON, specified at [json.org](json.org).
 ```
 
 ##bomb_spawned
+Client should send this once player hits "Spacebar".
 ```json
 {
     type: "bomb_spawned"
