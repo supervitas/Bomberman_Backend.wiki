@@ -14,7 +14,8 @@ Message protocol is JSON, specified at [json.org](json.org).
 
 ## message_type
 ###### Server-sent
-- `object_spawned`[↓](#object_spawned) -- sent by **s**erver to client. Used to notify client if a new entity on map had been spawned (either during gameplay: things like bombs and bombs' rays or during world creation when bombermen, undestructible and destructible walls are stationed).
+- `object_spawned`[↓](#object_spawned) -- sent by **s**erver to client. Used to notify client if a new entity on map had been spawned (either during gameplay: things like bombs and bombs' rays or during world creation when undestructible and destructible walls are stationed).
+- `bomberman_spawned`[↓](#bomberman_spawned) -- sent by **s**erver to client. Used to notify client when bombermen are stationed.
 - `object_destroyed`[↓](#object_destroyed) -- sent by **s**erver to client.  Used to notify client if an existing entity had been destroyed (e.g. bomberman has died, bonus has been picked up or wall has been destroyed).
 - `user_joined`[↓](#user_joined) -- sent by **s**erver to client. Used to notify another side if user has joined.
 - `user_left`[↓](#user_left) -- sent by **s**erver to client. Used to notify another side if user has joined, has pressed "ready" button, has decided to quit the game, etc.
@@ -27,17 +28,31 @@ Message protocol is JSON, specified at [json.org](json.org).
 - `chat_message`[↓](#chat_message) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if a new room chat message is sent. **Not used!**
 
 ###### Client-sent
-- `bomb_spawned`[↓](#bomb_spawned) -- sent by **c**lient when player attempts to place a bomb.
+- `bomb_placed`[↓](#bomb_placed) -- sent by **c**lient when player attempts to place a bomb.
 
 ##object_spawned
 - `id` -- unique object identifier.
-- `object_type` -- type of instantiated object. Can be `undestructible_wall`, `destructible_wall`, `bomberman`, `bonus_decrease_bomb_explosion_delay`, `bonus_decrease_bomb_spawn_delay`, `bonus_increase_bomb_range`, `bomb`, `bomb_ray`.
+- `object_type` -- type of instantiated object. Can be `undestructible_wall`, `destructible_wall`, `bonus_decrease_bomb_explosion_delay`, `bonus_decrease_bomb_spawn_delay`, `bonus_increase_bomb_range`, `bomb`, `bomb_ray`.
 - `x` and `y` are coordinates in range `[0..width]` and `[0..height]`. `width` and `height` are usually 32 by 32, but can be different. Refer to `world_created` event.
 ```json
 {
     type: "object_spawned",
     id: 0,
     object_type: "object_type",
+    x: 0,
+    y: 0
+}
+```
+
+##bomberman_spawned
+- `id` -- unique object identifier.
+- `user_id` -- ID of user this bomberman belongs to..
+- `x` and `y` are coordinates in range `[0..width]` and `[0..height]`. `width` and `height` are usually 32 by 32, but can be different. Refer to `world_created` event.
+```json
+{
+    type: "bomberman_spawned",
+    id: 5,
+    user_id: 430,
     x: 0,
     y: 0
 }
