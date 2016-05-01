@@ -3,6 +3,8 @@ Though it is only a name. It is not stateless as it uses cookies to manage sessi
 ## <ip>/api/user
 ### GET /
 `GET http://tekhno-bomberman.tk/api/user/` will render json array of all existing users.
+### GET /top10
+`GET http://tekhno-bomberman.tk/api/user/top10` will return json array of Top10 users.
 ### GET /<id>
 `GET http://tekhno-bomberman.tk/api/user/10` will return json like
 ```json
