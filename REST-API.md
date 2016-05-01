@@ -12,6 +12,7 @@ Though it is only a name. It is not stateless as it uses cookies to manage sessi
     id: 8,
     login: "login_string",
     score: 9999
+    userpic_path: "static/user8.png"
 }
 ```
 ### PUT /
@@ -36,6 +37,8 @@ It will return json with new user id and also will autologin user.
     password: "password_string"
 }
 ```
+### POST /
+`POST http://tekhno-bomberman.tk/api/user/` with `multipart-data` will bind file named "userpic" to current user's userpic parameter.
 It will update `password` field and return json with current user id.
 ```json
 {
