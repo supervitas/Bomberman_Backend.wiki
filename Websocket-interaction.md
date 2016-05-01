@@ -29,6 +29,7 @@ Message protocol is JSON, specified at [json.org](json.org).
 
 ###### Client-sent
 - `bomb_placed`[↓](#bomb_placed) -- sent by **c**lient when player attempts to place a bomb.
+- `ping`[↓](#pingd) -- sent by **c**lient every second to confirm he is still connected.
 
 ##object_spawned
 - `id` -- unique object identifier.
@@ -156,5 +157,13 @@ Client should send this once player hits "Spacebar".
 ```json
 {
     type: "bomb_spawned"
+}
+```
+
+##ping
+Client should send this every second or two to minimize risk of being disconnected on timeout.
+```json
+{
+    type: "ping"
 }
 ```
