@@ -85,6 +85,7 @@ Client should send infromation once user is began or stopped holding movement do
 ##user_joined
 - `id` -- unique user identifier.
 - `isReady` -- specifies if user is ready to start game.
+- `contentLoaded` -- specifies if has models and textures loaded and has positioned tiles.
 - `name` -- specifies shown name. Currently similar to login.
 - `score` -- user score. Updated after every game, so don't bother refreshing it. :)
 - `userpic_path` -- specifies path to userpic. Can be `null`!
@@ -93,6 +94,7 @@ Client should send infromation once user is began or stopped holding movement do
     type: "user_joined",
     id: 0,
     isReady: false,
+    contentLoaded: false
     name: "User номер I",
     score: 9999,
     userpic_path: "/static/userpic/0.png"
