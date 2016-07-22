@@ -28,8 +28,8 @@ Message protocol is JSON, specified at [json.org](json.org).
 - `chat_message`[↓](#chat_message) -- sent by **s**erver to client or by **c**lient to server. Used to notify another side if a new room chat message is sent. **Not used!**
 
 ###### Client-sent
-- `bomb_placed`[↓](#bomb_placed) -- sent by **c**lient when player attempts to place a bomb.
-- `ping`[↓](#pingd) -- sent by **c**lient every second to confirm he is still connected.
+- `bomb_spawned`[↓](#bomb_spawned) -- sent by **c**lient when player attempts to place a bomb.
+- `ping`[↓](#ping) -- sent by **c**lient every second to confirm he is still connected.
 
 ##object_spawned
 - `id` -- unique object identifier.
