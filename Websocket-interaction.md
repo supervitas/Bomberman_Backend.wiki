@@ -103,11 +103,13 @@ Client should send infromation once user is began or stopped holding movement do
 ##user_state_changed
 - `isReady` -- specifies if user is ready to start game.
 - `contentLoaded` -- marks if all textures and models are loaded. When all users have this flag, world details will be transmitted to everyone.
+- `id` -- id of player whom state has changed.
 ```json
 {
     type: "user_state_changed",
     isReady: true,
-    contentLoaded: false
+    contentLoaded: false,
+    id: 123
 }
 ```
 
